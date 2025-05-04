@@ -29,6 +29,8 @@ Partial Class MRNGEN
         Me.btn_info = New System.Windows.Forms.Button()
         Me.gb_1 = New System.Windows.Forms.GroupBox()
         Me.Label1 = New System.Windows.Forms.Label()
+        Me.btn_generate = New System.Windows.Forms.Button()
+        Me.checkbox_transparency = New System.Windows.Forms.CheckBox()
         Me.StatusStrip1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -50,7 +52,7 @@ Partial Class MRNGEN
         'btn_exit
         '
         Me.btn_exit.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btn_exit.Location = New System.Drawing.Point(364, 220)
+        Me.btn_exit.Location = New System.Drawing.Point(364, 210)
         Me.btn_exit.Name = "btn_exit"
         Me.btn_exit.Size = New System.Drawing.Size(75, 28)
         Me.btn_exit.TabIndex = 1
@@ -93,12 +95,34 @@ Partial Class MRNGEN
         Me.Label1.TabIndex = 5
         Me.Label1.Text = "Hello World!"
         '
+        'btn_generate
+        '
+        Me.btn_generate.DialogResult = System.Windows.Forms.DialogResult.Cancel
+        Me.btn_generate.Location = New System.Drawing.Point(278, 210)
+        Me.btn_generate.Name = "btn_generate"
+        Me.btn_generate.Size = New System.Drawing.Size(75, 28)
+        Me.btn_generate.TabIndex = 6
+        Me.btn_generate.Text = "Generate"
+        Me.btn_generate.UseVisualStyleBackColor = True
+        '
+        'checkbox_transparency
+        '
+        Me.checkbox_transparency.AutoSize = True
+        Me.checkbox_transparency.Location = New System.Drawing.Point(8, 210)
+        Me.checkbox_transparency.Name = "checkbox_transparency"
+        Me.checkbox_transparency.Size = New System.Drawing.Size(151, 17)
+        Me.checkbox_transparency.TabIndex = 7
+        Me.checkbox_transparency.Text = "Semi-Transparent Window"
+        Me.checkbox_transparency.UseVisualStyleBackColor = True
+        '
         'MRNGEN
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.CancelButton = Me.btn_exit
         Me.ClientSize = New System.Drawing.Size(451, 273)
+        Me.Controls.Add(Me.checkbox_transparency)
+        Me.Controls.Add(Me.btn_generate)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.gb_1)
         Me.Controls.Add(Me.btn_info)
@@ -123,5 +147,7 @@ Partial Class MRNGEN
     Friend WithEvents btn_info As System.Windows.Forms.Button
     Friend WithEvents gb_1 As System.Windows.Forms.GroupBox
     Friend WithEvents Label1 As System.Windows.Forms.Label
+    Friend WithEvents btn_generate As System.Windows.Forms.Button
+    Friend WithEvents checkbox_transparency As System.Windows.Forms.CheckBox
 
 End Class
