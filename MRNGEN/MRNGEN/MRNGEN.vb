@@ -8,7 +8,7 @@
         Me.Close()
     End Sub
 
-    Private Sub Label1_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles Label1.Click
+    Private Sub Label1_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
 
     End Sub
 
@@ -39,5 +39,21 @@
 
     Private Sub btn_exit_LostFocus(ByVal sender As Object, ByVal e As System.EventArgs) Handles btn_exit.LostFocus
         StatusLabel.Text = ""
+    End Sub
+
+    Private Sub Label2_Click(sender As System.Object, e As System.EventArgs)
+
+    End Sub
+
+    Private Sub Label4_Click(sender As System.Object, e As System.EventArgs)
+
+    End Sub
+
+    Private Sub Label5_Click(sender As System.Object, e As System.EventArgs) Handles Label5.Click
+
+    End Sub
+
+    Private Sub Label10_Click(sender As System.Object, e As System.EventArgs) Handles Label10.Click
+
     End Sub
 End Class
