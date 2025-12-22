@@ -32,7 +32,7 @@ Namespace My
         
         <Global.System.Diagnostics.DebuggerStepThroughAttribute()>  _
         Protected Overrides Sub OnCreateMainForm()
-            Me.MainForm = Global.MRNGEN.MRNGEN
+            Me.MainForm = Global.MRNGEN.Mrngen
         End Sub
     End Class
 End Namespace

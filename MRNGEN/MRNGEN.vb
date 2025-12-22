@@ -1,4 +1,9 @@
-﻿Public Class MRNGEN
+﻿
+Public Class Mrngen
+
+
+
+
 
     Private Sub MRNGEN_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
 
@@ -56,4 +61,9 @@
     Private Sub Label10_Click(sender As System.Object, e As System.EventArgs) Handles Label10.Click
 
     End Sub
+
+    Private Sub btn_generate_Click(sender As System.Object, e As System.EventArgs) Handles btn_generate.Click
+
+    End Sub
+
 End Class

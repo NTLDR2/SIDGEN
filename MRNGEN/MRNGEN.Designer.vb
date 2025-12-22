@@ -1,5 +1,5 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
-Partial Class MRNGEN
+Partial Class Mrngen
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
@@ -32,7 +32,8 @@ Partial Class MRNGEN
         Me.checkbox_transparency = New System.Windows.Forms.CheckBox()
         Me.TabControl1 = New System.Windows.Forms.TabControl()
         Me.page1_generate = New System.Windows.Forms.TabPage()
-        Me.page2_reverselookup = New System.Windows.Forms.TabPage()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.Label5 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
@@ -40,8 +41,8 @@ Partial Class MRNGEN
         Me.tbox_mrnoutput = New System.Windows.Forms.TextBox()
         Me.tbox_surname = New System.Windows.Forms.TextBox()
         Me.Label1 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Button1 = New System.Windows.Forms.Button()
+        Me.page2_reverselookup = New System.Windows.Forms.TabPage()
+        Me.Button4 = New System.Windows.Forms.Button()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Label7 = New System.Windows.Forms.Label()
         Me.Label8 = New System.Windows.Forms.Label()
@@ -51,7 +52,6 @@ Partial Class MRNGEN
         Me.TextBox1 = New System.Windows.Forms.TextBox()
         Me.TextBox2 = New System.Windows.Forms.TextBox()
         Me.Label10 = New System.Windows.Forms.Label()
-        Me.Button4 = New System.Windows.Forms.Button()
         Me.StatusStrip1.SuspendLayout()
         Me.TabControl1.SuspendLayout()
         Me.page1_generate.SuspendLayout()
@@ -160,30 +160,28 @@ Partial Class MRNGEN
         Me.page1_generate.Text = "Generate"
         Me.page1_generate.UseVisualStyleBackColor = True
         '
-        'page2_reverselookup
+        'Button1
         '
-        Me.page2_reverselookup.Controls.Add(Me.Button4)
-        Me.page2_reverselookup.Controls.Add(Me.Button2)
-        Me.page2_reverselookup.Controls.Add(Me.Label7)
-        Me.page2_reverselookup.Controls.Add(Me.Label8)
-        Me.page2_reverselookup.Controls.Add(Me.Button3)
-        Me.page2_reverselookup.Controls.Add(Me.Label9)
-        Me.page2_reverselookup.Controls.Add(Me.MaskedTextBox1)
-        Me.page2_reverselookup.Controls.Add(Me.TextBox1)
-        Me.page2_reverselookup.Controls.Add(Me.TextBox2)
-        Me.page2_reverselookup.Controls.Add(Me.Label10)
-        Me.page2_reverselookup.Location = New System.Drawing.Point(4, 22)
-        Me.page2_reverselookup.Name = "page2_reverselookup"
-        Me.page2_reverselookup.Padding = New System.Windows.Forms.Padding(3)
-        Me.page2_reverselookup.Size = New System.Drawing.Size(424, 129)
-        Me.page2_reverselookup.TabIndex = 1
-        Me.page2_reverselookup.Text = "Reverse Lookup"
-        Me.page2_reverselookup.UseVisualStyleBackColor = True
+        Me.Button1.Location = New System.Drawing.Point(163, 91)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(75, 25)
+        Me.Button1.TabIndex = 22
+        Me.Button1.Text = "Copy"
+        Me.Button1.UseVisualStyleBackColor = True
+        '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.Location = New System.Drawing.Point(253, 90)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(165, 26)
+        Me.Label5.TabIndex = 21
+        Me.Label5.Text = "Then copy the MRN/SID number" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "output to the relevant application."
         '
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(3, 75)
+        Me.Label4.Location = New System.Drawing.Point(4, 75)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(95, 13)
         Me.Label4.TabIndex = 20
@@ -212,7 +210,7 @@ Partial Class MRNGEN
         Me.tbox_dob.Font = New System.Drawing.Font("Consolas", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.tbox_dob.Location = New System.Drawing.Point(237, 42)
         Me.tbox_dob.Mask = "00/00/0000"
-        Me.tbox_dob.MinimumSize = New System.Drawing.Size(0, 24)
+        Me.tbox_dob.MinimumSize = New System.Drawing.Size(4, 24)
         Me.tbox_dob.Name = "tbox_dob"
         Me.tbox_dob.Size = New System.Drawing.Size(100, 25)
         Me.tbox_dob.TabIndex = 17
@@ -221,8 +219,8 @@ Partial Class MRNGEN
         'tbox_mrnoutput
         '
         Me.tbox_mrnoutput.Font = New System.Drawing.Font("Consolas", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.tbox_mrnoutput.Location = New System.Drawing.Point(6, 91)
-        Me.tbox_mrnoutput.MinimumSize = New System.Drawing.Size(0, 24)
+        Me.tbox_mrnoutput.Location = New System.Drawing.Point(7, 91)
+        Me.tbox_mrnoutput.MinimumSize = New System.Drawing.Size(4, 24)
         Me.tbox_mrnoutput.Name = "tbox_mrnoutput"
         Me.tbox_mrnoutput.ReadOnly = True
         Me.tbox_mrnoutput.Size = New System.Drawing.Size(150, 25)
@@ -234,7 +232,7 @@ Partial Class MRNGEN
         Me.tbox_surname.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
         Me.tbox_surname.Font = New System.Drawing.Font("Consolas", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.tbox_surname.Location = New System.Drawing.Point(8, 42)
-        Me.tbox_surname.MinimumSize = New System.Drawing.Size(0, 24)
+        Me.tbox_surname.MinimumSize = New System.Drawing.Size(4, 24)
         Me.tbox_surname.Name = "tbox_surname"
         Me.tbox_surname.Size = New System.Drawing.Size(223, 25)
         Me.tbox_surname.TabIndex = 15
@@ -248,23 +246,34 @@ Partial Class MRNGEN
         Me.Label1.TabIndex = 14
         Me.Label1.Text = "First, enter the name and date of birth, then click the Generate button."
         '
-        'Label5
+        'page2_reverselookup
         '
-        Me.Label5.AutoSize = True
-        Me.Label5.Location = New System.Drawing.Point(253, 90)
-        Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(165, 26)
-        Me.Label5.TabIndex = 21
-        Me.Label5.Text = "Then copy the MRN/SID number" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "output to the relevant application."
+        Me.page2_reverselookup.Controls.Add(Me.Button4)
+        Me.page2_reverselookup.Controls.Add(Me.Button2)
+        Me.page2_reverselookup.Controls.Add(Me.Label7)
+        Me.page2_reverselookup.Controls.Add(Me.Label8)
+        Me.page2_reverselookup.Controls.Add(Me.Button3)
+        Me.page2_reverselookup.Controls.Add(Me.Label9)
+        Me.page2_reverselookup.Controls.Add(Me.MaskedTextBox1)
+        Me.page2_reverselookup.Controls.Add(Me.TextBox1)
+        Me.page2_reverselookup.Controls.Add(Me.TextBox2)
+        Me.page2_reverselookup.Controls.Add(Me.Label10)
+        Me.page2_reverselookup.Location = New System.Drawing.Point(4, 22)
+        Me.page2_reverselookup.Name = "page2_reverselookup"
+        Me.page2_reverselookup.Padding = New System.Windows.Forms.Padding(3)
+        Me.page2_reverselookup.Size = New System.Drawing.Size(424, 129)
+        Me.page2_reverselookup.TabIndex = 1
+        Me.page2_reverselookup.Text = "Reverse Lookup"
+        Me.page2_reverselookup.UseVisualStyleBackColor = True
         '
-        'Button1
+        'Button4
         '
-        Me.Button1.Location = New System.Drawing.Point(162, 91)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(75, 25)
-        Me.Button1.TabIndex = 22
-        Me.Button1.Text = "Copy"
-        Me.Button1.UseVisualStyleBackColor = True
+        Me.Button4.DialogResult = System.Windows.Forms.DialogResult.Cancel
+        Me.Button4.Location = New System.Drawing.Point(250, 91)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(25, 25)
+        Me.Button4.TabIndex = 33
+        Me.Button4.UseVisualStyleBackColor = True
         '
         'Button2
         '
@@ -316,7 +325,7 @@ Partial Class MRNGEN
         Me.MaskedTextBox1.Font = New System.Drawing.Font("Consolas", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.MaskedTextBox1.Location = New System.Drawing.Point(287, 91)
         Me.MaskedTextBox1.Mask = "00/00/0000"
-        Me.MaskedTextBox1.MinimumSize = New System.Drawing.Size(0, 24)
+        Me.MaskedTextBox1.MinimumSize = New System.Drawing.Size(4, 24)
         Me.MaskedTextBox1.Name = "MaskedTextBox1"
         Me.MaskedTextBox1.ReadOnly = True
         Me.MaskedTextBox1.Size = New System.Drawing.Size(100, 25)
@@ -327,7 +336,7 @@ Partial Class MRNGEN
         '
         Me.TextBox1.Font = New System.Drawing.Font("Consolas", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.TextBox1.Location = New System.Drawing.Point(7, 42)
-        Me.TextBox1.MinimumSize = New System.Drawing.Size(0, 24)
+        Me.TextBox1.MinimumSize = New System.Drawing.Size(4, 24)
         Me.TextBox1.Name = "TextBox1"
         Me.TextBox1.Size = New System.Drawing.Size(150, 25)
         Me.TextBox1.TabIndex = 26
@@ -338,7 +347,7 @@ Partial Class MRNGEN
         Me.TextBox2.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
         Me.TextBox2.Font = New System.Drawing.Font("Consolas", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.TextBox2.Location = New System.Drawing.Point(8, 91)
-        Me.TextBox2.MinimumSize = New System.Drawing.Size(0, 24)
+        Me.TextBox2.MinimumSize = New System.Drawing.Size(4, 24)
         Me.TextBox2.Name = "TextBox2"
         Me.TextBox2.ReadOnly = True
         Me.TextBox2.Size = New System.Drawing.Size(236, 25)
@@ -352,15 +361,6 @@ Partial Class MRNGEN
         Me.Label10.Size = New System.Drawing.Size(352, 13)
         Me.Label10.TabIndex = 24
         Me.Label10.Text = "First, enter the MRN/SID number, then click Lookup to reverse generate."
-        '
-        'Button4
-        '
-        Me.Button4.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.Button4.Location = New System.Drawing.Point(250, 91)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(25, 25)
-        Me.Button4.TabIndex = 33
-        Me.Button4.UseVisualStyleBackColor = True
         '
         'MRNGEN
         '
