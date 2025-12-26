@@ -32,7 +32,7 @@ Partial Class Mrngen
         Me.checkbox_transparency = New System.Windows.Forms.CheckBox()
         Me.TabControl1 = New System.Windows.Forms.TabControl()
         Me.page1_generate = New System.Windows.Forms.TabPage()
-        Me.Button1 = New System.Windows.Forms.Button()
+        Me.btn_copyid = New System.Windows.Forms.Button()
         Me.Label5 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
@@ -42,15 +42,15 @@ Partial Class Mrngen
         Me.tbox_surname = New System.Windows.Forms.TextBox()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.page2_reverselookup = New System.Windows.Forms.TabPage()
-        Me.Button4 = New System.Windows.Forms.Button()
-        Me.Button2 = New System.Windows.Forms.Button()
+        Me.btn_osurnamecopy = New System.Windows.Forms.Button()
+        Me.btn_decode = New System.Windows.Forms.Button()
         Me.Label7 = New System.Windows.Forms.Label()
         Me.Label8 = New System.Windows.Forms.Label()
-        Me.Button3 = New System.Windows.Forms.Button()
+        Me.btn_oyearcopy = New System.Windows.Forms.Button()
         Me.Label9 = New System.Windows.Forms.Label()
-        Me.MaskedTextBox1 = New System.Windows.Forms.MaskedTextBox()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
+        Me.tbox_reverseyear = New System.Windows.Forms.MaskedTextBox()
+        Me.tbox_source = New System.Windows.Forms.TextBox()
+        Me.tbox_reversename = New System.Windows.Forms.TextBox()
         Me.Label10 = New System.Windows.Forms.Label()
         Me.StatusStrip1.SuspendLayout()
         Me.TabControl1.SuspendLayout()
@@ -142,7 +142,7 @@ Partial Class Mrngen
         '
         'page1_generate
         '
-        Me.page1_generate.Controls.Add(Me.Button1)
+        Me.page1_generate.Controls.Add(Me.btn_copyid)
         Me.page1_generate.Controls.Add(Me.Label5)
         Me.page1_generate.Controls.Add(Me.Label4)
         Me.page1_generate.Controls.Add(Me.Label3)
@@ -160,14 +160,14 @@ Partial Class Mrngen
         Me.page1_generate.Text = "Generate"
         Me.page1_generate.UseVisualStyleBackColor = True
         '
-        'Button1
+        'btn_copyid
         '
-        Me.Button1.Location = New System.Drawing.Point(163, 91)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(75, 25)
-        Me.Button1.TabIndex = 22
-        Me.Button1.Text = "Copy"
-        Me.Button1.UseVisualStyleBackColor = True
+        Me.btn_copyid.Location = New System.Drawing.Point(163, 91)
+        Me.btn_copyid.Name = "btn_copyid"
+        Me.btn_copyid.Size = New System.Drawing.Size(75, 25)
+        Me.btn_copyid.TabIndex = 22
+        Me.btn_copyid.Text = "Copy"
+        Me.btn_copyid.UseVisualStyleBackColor = True
         '
         'Label5
         '
@@ -192,9 +192,9 @@ Partial Class Mrngen
         Me.Label3.AutoSize = True
         Me.Label3.Location = New System.Drawing.Point(234, 26)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(66, 13)
+        Me.Label3.Size = New System.Drawing.Size(65, 13)
         Me.Label3.TabIndex = 19
-        Me.Label3.Text = "Date of Birth"
+        Me.Label3.Text = "Year of Birth"
         '
         'Label2
         '
@@ -209,12 +209,11 @@ Partial Class Mrngen
         '
         Me.tbox_dob.Font = New System.Drawing.Font("Consolas", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.tbox_dob.Location = New System.Drawing.Point(237, 42)
-        Me.tbox_dob.Mask = "00/00/0000"
+        Me.tbox_dob.Mask = "0000"
         Me.tbox_dob.MinimumSize = New System.Drawing.Size(4, 24)
         Me.tbox_dob.Name = "tbox_dob"
         Me.tbox_dob.Size = New System.Drawing.Size(100, 25)
         Me.tbox_dob.TabIndex = 17
-        Me.tbox_dob.ValidatingType = GetType(Date)
         '
         'tbox_mrnoutput
         '
@@ -225,7 +224,6 @@ Partial Class Mrngen
         Me.tbox_mrnoutput.ReadOnly = True
         Me.tbox_mrnoutput.Size = New System.Drawing.Size(150, 25)
         Me.tbox_mrnoutput.TabIndex = 16
-        Me.tbox_mrnoutput.Text = "562434"
         '
         'tbox_surname
         '
@@ -248,15 +246,15 @@ Partial Class Mrngen
         '
         'page2_reverselookup
         '
-        Me.page2_reverselookup.Controls.Add(Me.Button4)
-        Me.page2_reverselookup.Controls.Add(Me.Button2)
+        Me.page2_reverselookup.Controls.Add(Me.btn_osurnamecopy)
+        Me.page2_reverselookup.Controls.Add(Me.btn_decode)
         Me.page2_reverselookup.Controls.Add(Me.Label7)
         Me.page2_reverselookup.Controls.Add(Me.Label8)
-        Me.page2_reverselookup.Controls.Add(Me.Button3)
+        Me.page2_reverselookup.Controls.Add(Me.btn_oyearcopy)
         Me.page2_reverselookup.Controls.Add(Me.Label9)
-        Me.page2_reverselookup.Controls.Add(Me.MaskedTextBox1)
-        Me.page2_reverselookup.Controls.Add(Me.TextBox1)
-        Me.page2_reverselookup.Controls.Add(Me.TextBox2)
+        Me.page2_reverselookup.Controls.Add(Me.tbox_reverseyear)
+        Me.page2_reverselookup.Controls.Add(Me.tbox_source)
+        Me.page2_reverselookup.Controls.Add(Me.tbox_reversename)
         Me.page2_reverselookup.Controls.Add(Me.Label10)
         Me.page2_reverselookup.Location = New System.Drawing.Point(4, 22)
         Me.page2_reverselookup.Name = "page2_reverselookup"
@@ -266,23 +264,23 @@ Partial Class Mrngen
         Me.page2_reverselookup.Text = "Reverse Lookup"
         Me.page2_reverselookup.UseVisualStyleBackColor = True
         '
-        'Button4
+        'btn_osurnamecopy
         '
-        Me.Button4.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.Button4.Location = New System.Drawing.Point(250, 91)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(25, 25)
-        Me.Button4.TabIndex = 33
-        Me.Button4.UseVisualStyleBackColor = True
+        Me.btn_osurnamecopy.DialogResult = System.Windows.Forms.DialogResult.Cancel
+        Me.btn_osurnamecopy.Location = New System.Drawing.Point(250, 91)
+        Me.btn_osurnamecopy.Name = "btn_osurnamecopy"
+        Me.btn_osurnamecopy.Size = New System.Drawing.Size(25, 25)
+        Me.btn_osurnamecopy.TabIndex = 33
+        Me.btn_osurnamecopy.UseVisualStyleBackColor = True
         '
-        'Button2
+        'btn_decode
         '
-        Me.Button2.Location = New System.Drawing.Point(163, 42)
-        Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(75, 25)
-        Me.Button2.TabIndex = 32
-        Me.Button2.Text = "Lookup"
-        Me.Button2.UseVisualStyleBackColor = True
+        Me.btn_decode.Location = New System.Drawing.Point(163, 42)
+        Me.btn_decode.Name = "btn_decode"
+        Me.btn_decode.Size = New System.Drawing.Size(75, 25)
+        Me.btn_decode.TabIndex = 32
+        Me.btn_decode.Text = "Lookup"
+        Me.btn_decode.UseVisualStyleBackColor = True
         '
         'Label7
         '
@@ -298,18 +296,18 @@ Partial Class Mrngen
         Me.Label8.AutoSize = True
         Me.Label8.Location = New System.Drawing.Point(284, 75)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(66, 13)
+        Me.Label8.Size = New System.Drawing.Size(65, 13)
         Me.Label8.TabIndex = 29
-        Me.Label8.Text = "Date of Birth"
+        Me.Label8.Text = "Year of Birth"
         '
-        'Button3
+        'btn_oyearcopy
         '
-        Me.Button3.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.Button3.Location = New System.Drawing.Point(393, 91)
-        Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(25, 25)
-        Me.Button3.TabIndex = 23
-        Me.Button3.UseVisualStyleBackColor = True
+        Me.btn_oyearcopy.DialogResult = System.Windows.Forms.DialogResult.Cancel
+        Me.btn_oyearcopy.Location = New System.Drawing.Point(393, 91)
+        Me.btn_oyearcopy.Name = "btn_oyearcopy"
+        Me.btn_oyearcopy.Size = New System.Drawing.Size(25, 25)
+        Me.btn_oyearcopy.TabIndex = 23
+        Me.btn_oyearcopy.UseVisualStyleBackColor = True
         '
         'Label9
         '
@@ -320,38 +318,36 @@ Partial Class Mrngen
         Me.Label9.TabIndex = 28
         Me.Label9.Text = "Lastname/Surname"
         '
-        'MaskedTextBox1
+        'tbox_reverseyear
         '
-        Me.MaskedTextBox1.Font = New System.Drawing.Font("Consolas", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.MaskedTextBox1.Location = New System.Drawing.Point(287, 91)
-        Me.MaskedTextBox1.Mask = "00/00/0000"
-        Me.MaskedTextBox1.MinimumSize = New System.Drawing.Size(4, 24)
-        Me.MaskedTextBox1.Name = "MaskedTextBox1"
-        Me.MaskedTextBox1.ReadOnly = True
-        Me.MaskedTextBox1.Size = New System.Drawing.Size(100, 25)
-        Me.MaskedTextBox1.TabIndex = 27
-        Me.MaskedTextBox1.ValidatingType = GetType(Date)
+        Me.tbox_reverseyear.Font = New System.Drawing.Font("Consolas", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.tbox_reverseyear.Location = New System.Drawing.Point(287, 91)
+        Me.tbox_reverseyear.Mask = "0000"
+        Me.tbox_reverseyear.MinimumSize = New System.Drawing.Size(4, 24)
+        Me.tbox_reverseyear.Name = "tbox_reverseyear"
+        Me.tbox_reverseyear.ReadOnly = True
+        Me.tbox_reverseyear.Size = New System.Drawing.Size(100, 25)
+        Me.tbox_reverseyear.TabIndex = 27
         '
-        'TextBox1
+        'tbox_source
         '
-        Me.TextBox1.Font = New System.Drawing.Font("Consolas", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox1.Location = New System.Drawing.Point(7, 42)
-        Me.TextBox1.MinimumSize = New System.Drawing.Size(4, 24)
-        Me.TextBox1.Name = "TextBox1"
-        Me.TextBox1.Size = New System.Drawing.Size(150, 25)
-        Me.TextBox1.TabIndex = 26
-        Me.TextBox1.Text = "562434"
+        Me.tbox_source.Font = New System.Drawing.Font("Consolas", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.tbox_source.Location = New System.Drawing.Point(7, 42)
+        Me.tbox_source.MinimumSize = New System.Drawing.Size(4, 24)
+        Me.tbox_source.Name = "tbox_source"
+        Me.tbox_source.Size = New System.Drawing.Size(150, 25)
+        Me.tbox_source.TabIndex = 26
         '
-        'TextBox2
+        'tbox_reversename
         '
-        Me.TextBox2.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
-        Me.TextBox2.Font = New System.Drawing.Font("Consolas", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox2.Location = New System.Drawing.Point(8, 91)
-        Me.TextBox2.MinimumSize = New System.Drawing.Size(4, 24)
-        Me.TextBox2.Name = "TextBox2"
-        Me.TextBox2.ReadOnly = True
-        Me.TextBox2.Size = New System.Drawing.Size(236, 25)
-        Me.TextBox2.TabIndex = 25
+        Me.tbox_reversename.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
+        Me.tbox_reversename.Font = New System.Drawing.Font("Consolas", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.tbox_reversename.Location = New System.Drawing.Point(8, 91)
+        Me.tbox_reversename.MinimumSize = New System.Drawing.Size(4, 24)
+        Me.tbox_reversename.Name = "tbox_reversename"
+        Me.tbox_reversename.ReadOnly = True
+        Me.tbox_reversename.Size = New System.Drawing.Size(236, 25)
+        Me.tbox_reversename.TabIndex = 25
         '
         'Label10
         '
@@ -362,7 +358,7 @@ Partial Class Mrngen
         Me.Label10.TabIndex = 24
         Me.Label10.Text = "First, enter the MRN/SID number, then click Lookup to reverse generate."
         '
-        'MRNGEN
+        'Mrngen
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
@@ -378,7 +374,7 @@ Partial Class Mrngen
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
         Me.HelpButton = True
         Me.MaximizeBox = False
-        Me.Name = "MRNGEN"
+        Me.Name = "Mrngen"
         Me.Text = "MRNGEN"
         Me.StatusStrip1.ResumeLayout(False)
         Me.StatusStrip1.PerformLayout()
@@ -401,7 +397,7 @@ Partial Class Mrngen
     Friend WithEvents checkbox_transparency As System.Windows.Forms.CheckBox
     Friend WithEvents TabControl1 As System.Windows.Forms.TabControl
     Friend WithEvents page1_generate As System.Windows.Forms.TabPage
-    Friend WithEvents Button1 As System.Windows.Forms.Button
+    Friend WithEvents btn_copyid As System.Windows.Forms.Button
     Friend WithEvents Label5 As System.Windows.Forms.Label
     Friend WithEvents Label4 As System.Windows.Forms.Label
     Friend WithEvents Label3 As System.Windows.Forms.Label
@@ -411,15 +407,15 @@ Partial Class Mrngen
     Friend WithEvents tbox_surname As System.Windows.Forms.TextBox
     Friend WithEvents Label1 As System.Windows.Forms.Label
     Friend WithEvents page2_reverselookup As System.Windows.Forms.TabPage
-    Friend WithEvents Button2 As System.Windows.Forms.Button
+    Friend WithEvents btn_decode As System.Windows.Forms.Button
     Friend WithEvents Label7 As System.Windows.Forms.Label
     Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents Button3 As System.Windows.Forms.Button
+    Friend WithEvents btn_oyearcopy As System.Windows.Forms.Button
     Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents MaskedTextBox1 As System.Windows.Forms.MaskedTextBox
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents TextBox2 As System.Windows.Forms.TextBox
+    Friend WithEvents tbox_reverseyear As System.Windows.Forms.MaskedTextBox
+    Friend WithEvents tbox_source As System.Windows.Forms.TextBox
+    Friend WithEvents tbox_reversename As System.Windows.Forms.TextBox
     Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents Button4 As System.Windows.Forms.Button
+    Friend WithEvents btn_osurnamecopy As System.Windows.Forms.Button
 
 End Class

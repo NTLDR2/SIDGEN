@@ -1,0 +1,4 @@
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\bin\Debug\MRNGEN.exe.config
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\obj\Debug\MRNGEN.Mrngen.resources
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\obj\Debug\MRNGEN.Resources.resources
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\obj\Debug\MRNGEN.vbproj.GenerateResource.Cache

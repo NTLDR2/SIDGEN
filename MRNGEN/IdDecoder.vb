@@ -1,97 +1,100 @@
 ﻿Option Strict Off
 Option Explicit Off
 
-Imports Microsoft.VisualBasic
-Imports System
-Imports System.Globalization
+' IdDecoder.vb
+' Decodes and validates 8-digit numeric ID: CCCYYYYD
+' CCC -> exact two letters A-Z
+' YYYY -> integer birth year
+' D -> Luhn check digit validation
 
-Namespace IdTools
+Public NotInheritable Class IdDecoder
+    Private Sub New()
+        ' Prevent instantiation
+    End Sub
 
-    Public NotInheritable Class DecodedId
-        Public ReadOnly Property LastNamePrefix As String
-        End Property
-        Public ReadOnly Property DateOfBirth As DateTime
+    Public Structure DecodedId
+        Public LastNameLetters2 As String ' e.g., "NO"
+        Public LastNameCode3 As Integer   ' 0..675
+        Public BirthYear As Integer       ' YYYY
+    End Structure
 
-        End Property
-        Public ReadOnly Property DateOfBirthString As String
-            Get
-                Return DateOfBirth.ToString("MM/dd/yyyy", CultureInfo.InvariantCulture)
-            End Get
-        End Property
+    Public Shared Function TryDecode(ByVal id As String, ByRef decoded As DecodedId) As Boolean
+        decoded = New DecodedId()
 
-        Public Sub New(prefix As String, dob As DateTime)
-            LastNamePrefix = prefix
-            DateOfBirth = dob
-        End Sub
-    End Class
+        If id Is Nothing Then Return False
+        id = id.Trim()
 
-    Public Module IdDecoder
+        If id.Length <> 8 Then Return False
+        If Not IsAllDigits(id) Then Return False
 
-        ''' <summary>
-        ''' Decodes an 8-character ID back into last-name prefix + DOB.
-        ''' ID format: [2 chars prefix][YYMMDD]
-        '''
-        ''' Century resolution:
-        ''' - Uses a pivot year (e.g., 2025).
-        ''' - Two-digit years <= pivotYear%100 are treated as pivot century (e.g., 20xx),
-        '''   otherwise treated as previous century (e.g., 19xx).
-        '''
-        ''' Example with pivotYear=2025:
-        '''   "NO841231" -> prefix "NO", DOB 12/31/1984
-        '''   "SM010203" -> prefix "SM", DOB 02/03/2001
-        ''' </summary>
-        Public Function DecodeId(id8 As String, Optional pivotYear As Integer = -1) As DecodedId
-            If id8 Is Nothing Then Throw New ArgumentNullException(NameOf(id8))
+        Dim body7 As String = id.Substring(0, 7)
+        Dim actualCheck As Integer = AscW(id.Chars(7)) - AscW("0"c)
+        Dim expectedCheck As Integer = ComputeLuhnCheckDigit(body7)
 
-            Dim raw As String = id8.Trim()
-            If raw.Length <> 8 Then
-                Throw New ArgumentException("ID must be exactly 8 characters (format: LL + YYMMDD).", NameOf(id8))
+        If actualCheck <> expectedCheck Then Return False
+
+        Dim cccStr As String = body7.Substring(0, 3)
+        Dim yyyyStr As String = body7.Substring(3, 4)
+
+        Dim code As Integer
+        Dim year As Integer
+
+        If Not Integer.TryParse(cccStr, code) Then Return False
+        If Not Integer.TryParse(yyyyStr, year) Then Return False
+        If code < 0 OrElse code > 675 Then Return False
+
+        Dim letters2 As String = CodeToLetters(code)
+
+        decoded.LastNameCode3 = code
+        decoded.LastNameLetters2 = letters2
+        decoded.BirthYear = year
+
+        Return True
+    End Function
+
+    Public Shared Function IsValid(ByVal id As String) As Boolean
+        Dim d As DecodedId
+        Return TryDecode(id, d)
+    End Function
+
+    ' --- Helpers ---
+
+    Private Shared Function CodeToLetters(ByVal code As Integer) As String
+        Dim n1 As Integer = code \ 26 ' 0..25
+        Dim n2 As Integer = code Mod 26 ' 0..25
+        Dim c1 As Char = ChrW(AscW("A"c) + n1)
+        Dim c2 As Char = ChrW(AscW("A"c) + n2)
+        Return New String(New Char() {c1, c2})
+    End Function
+
+    Private Shared Function IsAllDigits(ByVal s As String) As Boolean
+        Dim i As Integer
+        For i = 0 To s.Length - 1
+            If Not Char.IsDigit(s.Chars(i)) Then Return False
+        Next
+        Return True
+    End Function
+
+    ' Same Luhn logic as generator (integrated here too)
+    Private Shared Function ComputeLuhnCheckDigit(ByVal bodyDigits As String) As Integer
+        If bodyDigits Is Nothing OrElse bodyDigits.Length = 0 Then Return -1
+        If Not IsAllDigits(bodyDigits) Then Return -1
+
+        Dim sum As Integer = 0
+        Dim shouldDouble As Boolean = True
+
+        Dim i As Integer
+        For i = bodyDigits.Length - 1 To 0 Step -1
+            Dim d As Integer = AscW(bodyDigits.Chars(i)) - AscW("0"c)
+            If shouldDouble Then
+                d = d * 2
+                If d > 9 Then d = d - 9
             End If
+            sum += d
+            shouldDouble = Not shouldDouble
+        Next
 
-            Dim prefix As String = raw.Substring(0, 2).ToUpperInvariant()
-            Dim datePart As String = raw.Substring(2, 6)
+        Return (10 - (sum Mod 10)) Mod 10
+    End Function
 
-            ' Validate digits
-            For Each ch As Char In datePart
-                If Not Char.IsDigit(ch) Then
-                    Throw New ArgumentException("ID date part must be digits in YYMMDD format.", NameOf(id8))
-                End If
-            Next
-
-            Dim yy As Integer = Integer.Parse(datePart.Substring(0, 2), CultureInfo.InvariantCulture)
-            Dim mm As Integer = Integer.Parse(datePart.Substring(2, 2), CultureInfo.InvariantCulture)
-            Dim dd As Integer = Integer.Parse(datePart.Substring(4, 2), CultureInfo.InvariantCulture)
-
-            Dim effectivePivotYear As Integer = If(pivotYear > 0, pivotYear, DateTime.Now.Year)
-            Dim fullYear As Integer = InferFourDigitYear(yy, effectivePivotYear)
-
-            Dim dob As DateTime
-            Try
-                dob = New DateTime(fullYear, mm, dd)
-            Catch ex As Exception
-                Throw New ArgumentException("ID contains an invalid date (YYMMDD).", NameOf(id8), ex)
-            End Try
-
-            Return New DecodedId(prefix, dob)
-        End Function
-
-        ''' <summary>
-        ''' Converts a two-digit year to a four-digit year using a pivot year.
-        ''' Example pivotYear=2025:
-        '''   yy=00..25 -> 2000..2025
-        '''   yy=26..99 -> 1926..1999
-        ''' </summary>
-        Private Function InferFourDigitYear(twoDigitYear As Integer, pivotYear As Integer) As Integer
-            Dim pivotTwoDigit As Integer = pivotYear Mod 100
-            Dim pivotCentury As Integer = pivotYear - pivotTwoDigit
-
-            If twoDigitYear <= pivotTwoDigit Then
-                Return pivotCentury + twoDigitYear
-            Else
-                Return (pivotCentury - 100) + twoDigitYear
-            End If
-        End Function
-
-    End Module
-
-End Namespace
+End Class

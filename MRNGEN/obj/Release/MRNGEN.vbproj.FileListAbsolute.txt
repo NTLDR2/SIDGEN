@@ -1,0 +1,5 @@
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\obj\Release\MRNGEN.Mrngen.resources
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\obj\Release\MRNGEN.Resources.resources
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\obj\Release\MRNGEN.vbproj.GenerateResource.Cache
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\obj\Release\MRNGEN.pdb
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\bin\Release\MRNGEN.exe.config

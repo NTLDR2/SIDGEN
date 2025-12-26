@@ -1,0 +1,10 @@
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\bin\Relase2\MRNGEN.exe.config
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\obj\Relase2\MRNGEN.Mrngen.resources
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\obj\Relase2\MRNGEN.Resources.resources
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\obj\Relase2\MRNGEN.vbproj.GenerateResource.Cache
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\bin\Relase2\MRNGEN.exe.manifest
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\bin\Relase2\MRNGEN.application
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\bin\Relase2\MRNGEN.exe
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\obj\Relase2\MRNGEN.exe.manifest
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\obj\Relase2\MRNGEN.application
+C:\Users\61412045\SOFTDEV\mrngen\MRNGEN\obj\Relase2\MRNGEN.exe
